@@ -144,7 +144,7 @@ export default function App() {
       for (const file of files) {
         if (!file.type.startsWith('image/')) throw new Error(file.name + ' is not an image.');
         if (file.size > 8 * 1024 * 1024) throw new Error(file.name + ' exceeds the 8 MB upload limit.');
-        const content = encodeBase64(await file.arrayBuffer().then(buffer => new TextDecoder('latin1').decode(buffer)));
+        const content = encodeBytesBase64(await file.arrayBuffer());
         const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
         const path = 'public/uploads/' + Date.now() + '-' + safeName;
         await github('/repos/' + SITE_REPO + '/contents/' + path, token, {

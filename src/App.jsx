@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import BlogManager from './BlogManager.jsx';
 import {
   Activity, FileText, Image as ImageIcon, LayoutDashboard, LogOut,
   Newspaper, Save, Search, Settings, ShieldCheck, UploadCloud, Globe,
@@ -221,7 +222,9 @@ export default function App() {
           <div className="info-strip"><ShieldCheck size={18}/><div><strong>Secure GitHub connection</strong><p>Changes are committed to your private workflow through your own GitHub account. Never paste tokens into public files or share them.</p></div></div>
         </section>}
 
-        {CONTENT_FILES.some(item => item.id === active) && <section className="editor-layout">
+        {active === 'blogs' && <BlogManager token={token} notice={notice} />}
+
+        {CONTENT_FILES.some(item => item.id === active) && active !== 'blogs' && <section className="editor-layout">
           <div className="editor-intro"><div><h2>{selected.label}</h2><p>{selected.description}. Content is stored in a version-controlled JSON file.</p></div><button className="secondary-button" onClick={() => loadContent()}><RefreshCw size={15}/> Reload</button></div>
           <div className="editor-warning"><AlertCircle size={17}/><span>This editor currently edits structured JSON. The next integration step connects these records to the live website and adds friendly visual page and article forms.</span></div>
           <div className="editor-card">
